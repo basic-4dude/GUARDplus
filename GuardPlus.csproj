@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\guard_plus.ico</ApplicationIcon>
+    <AssemblyName>GUARD_plus</AssemblyName>
+    <RootNamespace>GUARD_plus</RootNamespace>
+    <AssemblyTitle>GUARD+ v1.1</AssemblyTitle>
+    <Product>GUARD+ v1.1</Product>
+    <Version>1.1.0</Version>
+    <InformationalVersion>1.1</InformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=GuardPlus</PathMap>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+    <PackageReference Include="System.Management" Version="10.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\ai_model_weights.json">
+      <LogicalName>ai_model_weights.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\base_curriculum.json">
+      <LogicalName>base_curriculum.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\guard_plus.ico">
+      <LogicalName>guard_plus.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
